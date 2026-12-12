@@ -29,7 +29,7 @@
 
   <ItemGroup>
     <!-- The same PDFium build as the Explorer thumbnail handler, for Linux. -->
-    <PackageReference Include="bblanchon.PDFium.Linux" Version="157.0.8100" />
+    <PackageReference Include="bblanchon.PDFium.Linux" Version="161.0.8206" />
   </ItemGroup>
 
   <ItemGroup>
