@@ -42,7 +42,7 @@ release workflow, a first GitHub Release, and the visibility flip.
 - [x] [Model: anthropic/claude-opus-5-5] Hotfix `hotfix/release-hardening`: MSI harvest on a clean clone (publish payload before `GetHarvestDirectoryContent`), hardened release workflow (env-passed validated tag, tag on master, strict CHANGELOG notes, idempotent release, LF .sha256, no .pdb/createdump in the zip), public AGENTS.md.
 - [x] [Model: anthropic/claude-opus-5-5] PR to develop, review, merge; release PR to master; sync-back; tag v0.1.0; verify release zip.
 - [x] [Model: anthropic/claude-opus-5-5] VM test tooling moved to the shared opt-in harness (`tools/vm-gui-test`); no machine names, hosts or paths in the tree.
-- [x] [Model: anthropic/claude-opus-5-5] Republish with a fresh single-commit history (owner decision: the old history contained internal details). Full history, PR, issue and release exports archived privately; the GitHub repository was deleted and recreated under the same name. PR numbers above refer to the archived history.
+- [x] [Model: anthropic/claude-opus-5-5] Republish with a fresh single-commit history (owner decision). Full history, PR, issue and release exports archived privately; the GitHub repository was deleted and recreated under the same name. PR numbers above refer to the archived history.
 - [ ] [Model: anthropic/claude-opus-5-5] Re-tag `v0.1.0` on the new `master` so the release workflow rebuilds the release; flip public; enable secret scanning, push protection, Dependabot alerts/updates, private vulnerability reporting.
 
 ## Code paths and validation
@@ -64,7 +64,7 @@ release workflow, a first GitHub Release, and the visibility flip.
 - `npm test` in `BrowserExtension`: 14 passed.
 - `dotnet build PdfPro9000.Installer -c Release`: MSI built, 0 warnings.
 - `dotnet publish` self-contained win-x64: `licenses/` with THIRD-PARTY-NOTICES and every listed license is in the output.
-- No VM-dependent tests exist in the automated suites; the Hyper-V VM is only used by the manual `tools/test-vm` scripts.
+- No VM-dependent tests exist in the automated suites; test VMs are only used by the opt-in `tools/vm-gui-test` harness.
 
 ## Deviations
 
