@@ -1,21 +1,14 @@
-# Handoff: where PDF Pro 9000 stands
+# Project status: where PDF Pro 9000 stands
 
-Written 2026-12-10 when work moved to another computer; updated 2026-12-11 after the PR #1 review fixes. Read
-`AGENTS.md`, `CONTRIBUTING.md` and `Project Specific Guidelines/` first; they still apply (American English
-everywhere, one class per file, 0 warnings).
+Status notes for contributors, last updated 2026-12-12. Read `AGENTS.md`, `CONTRIBUTING.md` and
+`Project Specific Guidelines/` first (American English everywhere, one class per file, 0 warnings).
 
-## Branch and state
+## Build and test
 
-- Branch `feature/initial-pdf-pro-9000`, pushed to `origin` (github.com/jayco413/pro9000_pdf, private).
 - Builds with 0 warnings: `dotnet build PdfPro9000.slnx -p:Platform=x64`.
 - 485 tests pass on Windows: `dotnet test PdfPro9000.slnx -p:Platform=x64` (343 Domain, 142 Platform), plus 14 extension
   tests: `npm test` in `BrowserExtension` (Node 20+, no packages). On Linux (WSL Ubuntu 24.04) 343 Domain and 136
   Platform tests pass (OCR needs libgif7). Every public member has XML docs, and the build enforces it.
-- Pull request: https://github.com/jayco413/pro9000_pdf/pull/1 (to `develop`), **not merged**. Three independent
-  reviewer agents (security/engine, editing/app, distribution/docs) posted Code Review 001-032. All 32 are now
-  **Closed** by the reviewers after verification (026 closed as an accepted rejection, to revisit
-  `optional_host_permissions` after real-browser tests). Fixes: `316317b`, `f92e24c`, `58fa880`, `c27822d`,
-  `29d3c2d` (XML docs), `d391cf4` (second round), `286dc1f` (Combine, Flatten label; reviewed), `8931c90` (030), `e2e5579` (doc follow-ups; reviewed), `9176f0c` (031), `a54f846` (032). The merge is held only for the user's manual checks below.
 
 ## Checked on test VMs (2026-12-11)
 
@@ -75,7 +68,7 @@ removes a pending mark; Change style starts from the comment's current style; Se
   5.5 with English data; the build copies the VC++ runtime (`vcruntime140.dll`, `vcruntime140_1.dll`,
   `msvcp140.dll`) from Visual Studio's redistributable folder because a clean Windows doesn't have it (proven in the
   VM: Tesseract fails with error 126 without them).
-- **App** (`PdfPro9000`): Avalonia 12.2.1 (ported from WPF; the WPF version is in git history at `65239eb`). Font
+- **App** (`PdfPro9000`): Avalonia 12.2.1 (ported from an earlier WPF version). Font
   Awesome 6 Free icons, Dancing Script for typed signatures. Signatures and images are stamp annotations: click to
   select, drag a corner to resize (keeps proportions), drag the middle to move.
 - **Explorer thumbnails** (`PdfPro9000.ShellExtension`, Native AOT): uses the smaller non-JavaScript PDFium build.
@@ -93,9 +86,9 @@ side), IRS 1040 calculations in the app, printing (including the new print optio
 
 ## Agreed next work, in order
 
-The user chose these gaps from a feature-gap analysis against commercial PDF editors (kept in the repository history, removed from the tree when the project went public) and asked for them in this order:
+These gaps were chosen from a feature-gap analysis and are planned in this order:
 
-1. ~~Form JavaScript (#4)~~ done in `ae66530`.
+1. ~~Form JavaScript (#4)~~ done.
 2. ~~Print options (#11)~~ done: scaling (fit, actual size, shrink oversized, custom %), 1/2/4/6/9/16 pages per
    sheet, booklet, two-sided, grayscale. `PrintLayoutPlanner` (Domain) plans the sides; Windows draws each placement
    straight from the open document (streaming, no copy); CUPS gets a PDF from `PdfPrintImposer` (PDFium XObjects, whose
@@ -178,7 +171,7 @@ default because it publishes the app self-contained and the thumbnail handler wi
 57 MB MSI). Per-machine install to Program Files, Start menu shortcut, the `PdfPro9000.Document` ProgID and
 RegisteredApplications entry that Help > Make default looks for, and the thumbnail handler (registered on the
 ProgID, so Explorer uses it for PDFs that PDF Pro 9000 opens). Native AOT needs `vswhere` on the PATH; the project adds
-it for its publish step. Installed silently on the clean Windows 11 test VM on 2026-12-11 (from `d088ea1`): exit
+it for its publish step. Installed silently on the clean Windows 11 test VM on 2026-12-11: exit
 code 0, everything registered, and the installed app opened a PDF with no errors. It's unsigned: a downloaded copy gets a SmartScreen
 warning, and the elevation prompt says "Unknown publisher".
 
@@ -228,14 +221,9 @@ plus dpkg -S on Ubuntu 24.04; `apt-get -s install` resolves it), including libgi
 run host programs; Flatpak would need xdg-native-messaging-proxy or `flatpak-spawn --host`, neither of which this
 package sets up).
 
-The implementation plan lives outside the repo
-in the original developer's agent workspace (outside the repository) and is current through the review
-fixes.
+## Performance
 
-## Performance against a commercial PDF reader
-
-Measured in the test VM (4 cores, 8 GB), cold open, every process of each app summed. See
-the benchmark notes in the repository history (`docs/research/benchmark-2026-12-10.md`, removed from the tree when the project went public) for the numbers. Known improvement to make: PDF Pro 9000 reads the whole file
+Measured in a test VM (4 cores, 8 GB), cold open, every process summed. Known improvement to make: PDF Pro 9000 reads the whole file
 into memory (`FPDF_LoadMemDocument64`), so the 304 MB book costs about 780 MB. Loading through
 `FPDF_LoadCustomDocument` with a file stream would cut that sharply.
 
