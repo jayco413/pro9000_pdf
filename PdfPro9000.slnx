@@ -1,0 +1,135 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/Guidelines/">
+    <File Path="AGENTS.md" />
+  </Folder>
+  <Folder Name="/Pipelines/">
+    <File Path=".github/workflows/ci.yml" />
+    <File Path=".github/workflows/release.yml" />
+    <File Path="tools/Test-Portability.ps1" />
+    <File Path=".portability-allow" />
+  </Folder>
+  <Folder Name="/Installer/">
+    <Project Path="PdfPro9000.Installer/PdfPro9000.Installer.wixproj">
+      <Build Project="false" />
+    </Project>
+  </Folder>
+  <Folder Name="/Installer/Linux/">
+    <File Path="packaging/linux/build-deb.sh" />
+    <File Path="packaging/linux/control.in" />
+    <File Path="packaging/linux/copyright" />
+    <File Path="packaging/linux/pdfpro9000.desktop" />
+    <File Path="packaging/linux/pdfpro9000.thumbnailer" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="global.json" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+    <File Path="CHANGELOG.md" />
+    <File Path="CONTRIBUTING.md" />
+    <File Path="SECURITY.md" />
+    <File Path="CODE_OF_CONDUCT.md" />
+    <File Path="Directory.Build.props" />
+    <File Path=".editorconfig" />
+  </Folder>
+  <Folder Name="/Solution Items/licenses/">
+    <File Path="licenses/ANGLE-LICENSE.txt" />
+    <File Path="licenses/Apache-2.0.txt" />
+    <File Path="licenses/Avalonia-LICENSE.txt" />
+    <File Path="licenses/Inter-LICENSE.txt" />
+    <File Path="licenses/LibTiff.NET-LICENSE.txt" />
+    <File Path="licenses/MicroCom-LICENSE.txt" />
+    <File Path="licenses/PDFsharp-LICENSE.txt" />
+    <File Path="licenses/SkiaSharp-HarfBuzzSharp-THIRD-PARTY-NOTICES.txt" />
+    <File Path="licenses/SkiaSharp-LICENSE.txt" />
+    <File Path="licenses/THIRD-PARTY-NOTICES.txt" />
+    <File Path="licenses/Tmds.DBus-LICENSE.txt" />
+    <File Path="licenses/dotnet-runtime-LICENSE.txt" />
+    <File Path="licenses/dotnet-runtime-THIRD-PARTY-NOTICES.txt" />
+    <File Path="licenses/giflib-COPYING.txt" />
+    <File Path="licenses/leptonica-LICENSE.txt" />
+    <File Path="licenses/libwebp-COPYING.txt" />
+    <File Path="licenses/msquic-LICENSE.txt" />
+    <File Path="licenses/tesseract-LICENSE.txt" />
+  </Folder>
+  <Folder Name="/Solution Items/licenses/pdfium/">
+    <File Path="licenses/pdfium/abseil.txt" />
+    <File Path="licenses/pdfium/agg23.txt" />
+    <File Path="licenses/pdfium/bigint.txt" />
+    <File Path="licenses/pdfium/dragonbox-Apache2-LLVM.txt" />
+    <File Path="licenses/pdfium/dragonbox-Boost.txt" />
+    <File Path="licenses/pdfium/fast_float.txt" />
+    <File Path="licenses/pdfium/fdlibm.txt" />
+    <File Path="licenses/pdfium/fp16.txt" />
+    <File Path="licenses/pdfium/freetype.txt" />
+    <File Path="licenses/pdfium/harfbuzz.txt" />
+    <File Path="licenses/pdfium/highway.txt" />
+    <File Path="licenses/pdfium/icu.txt" />
+    <File Path="licenses/pdfium/inspector_protocol.txt" />
+    <File Path="licenses/pdfium/lcms.txt" />
+    <File Path="licenses/pdfium/libjpeg_turbo.ijg.txt" />
+    <File Path="licenses/pdfium/libjpeg_turbo.md.txt" />
+    <File Path="licenses/pdfium/libopenjpeg.txt" />
+    <File Path="licenses/pdfium/libpng.txt" />
+    <File Path="licenses/pdfium/libtiff.txt" />
+    <File Path="licenses/pdfium/llvm-libc.txt" />
+    <File Path="licenses/pdfium/pdfium-binaries-LICENSE.txt" />
+    <File Path="licenses/pdfium/pdfium.txt" />
+    <File Path="licenses/pdfium/simdutf.txt" />
+    <File Path="licenses/pdfium/strongtalk.txt" />
+    <File Path="licenses/pdfium/v8.txt" />
+    <File Path="licenses/pdfium/zlib.txt" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/PdfPro9000.Domain.Tests/PdfPro9000.Domain.Tests.csproj" />
+    <Project Path="Tests/PdfPro9000.Platform.Tests/PdfPro9000.Platform.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/User Documentation/">
+    <File Path="User Documentation/USER_DOCUMENTATION.md" />
+  </Folder>
+  <Folder Name="/User Documentation/PdfPro9000/">
+    <File Path="User Documentation/PdfPro9000/Comments and Markup.md" />
+    <File Path="User Documentation/PdfPro9000/Comparing Documents.md" />
+    <File Path="User Documentation/PdfPro9000/Creating Scanning and Text Recognition.md" />
+    <File Path="User Documentation/PdfPro9000/Editing Text and Images.md" />
+    <File Path="User Documentation/PdfPro9000/Forms.md" />
+    <File Path="User Documentation/PdfPro9000/INDEX.md" />
+    <File Path="User Documentation/PdfPro9000/Installing and Removing.md" />
+    <File Path="User Documentation/PdfPro9000/Keyboard Shortcuts.md" />
+    <File Path="User Documentation/PdfPro9000/Opening Viewing and Navigating.md" />
+    <File Path="User Documentation/PdfPro9000/Organizing Pages and Bookmarks.md" />
+    <File Path="User Documentation/PdfPro9000/Printing Exporting and File Size.md" />
+    <File Path="User Documentation/PdfPro9000/Security Passwords and Redaction.md" />
+    <File Path="User Documentation/PdfPro9000/Settings and Default App.md" />
+    <File Path="User Documentation/PdfPro9000/Signing and Digital Signatures.md" />
+  </Folder>
+  <Folder Name="/User Documentation/PdfPro9000.BrowserHost/">
+    <File Path="User Documentation/PdfPro9000.BrowserHost/INDEX.md" />
+    <File Path="User Documentation/PdfPro9000.BrowserHost/Opening PDFs from the Browser.md" />
+  </Folder>
+  <Folder Name="/User Documentation/PdfPro9000.ShellExtension/">
+    <File Path="User Documentation/PdfPro9000.ShellExtension/Explorer Thumbnails.md" />
+    <File Path="User Documentation/PdfPro9000.ShellExtension/INDEX.md" />
+  </Folder>
+  <Folder Name="/User Documentation/PdfPro9000.Thumbnailer/">
+    <File Path="User Documentation/PdfPro9000.Thumbnailer/File Manager Thumbnails.md" />
+    <File Path="User Documentation/PdfPro9000.Thumbnailer/INDEX.md" />
+  </Folder>
+  <Project Path="PdfPro9000.BrowserHost/PdfPro9000.BrowserHost.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="PdfPro9000.Domain/PdfPro9000.Domain.csproj" />
+  <Project Path="PdfPro9000.Platform/PdfPro9000.Platform.csproj" />
+  <Project Path="PdfPro9000.ShellExtension/PdfPro9000.ShellExtension.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="PdfPro9000.Thumbnailer/PdfPro9000.Thumbnailer.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="PdfPro9000/PdfPro9000.csproj" />
+</Solution>

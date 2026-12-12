@@ -1,0 +1,1 @@
+# Portability exceptions: one git pathspec or pattern:<regex> per line (see tools/Test-Portability.ps1). None needed.

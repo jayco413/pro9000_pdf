@@ -1,0 +1,31 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- One per-machine package: the app in Program Files, the Explorer thumbnail handler beside it in its own folder
+       (it carries its own PDFium build), a Start menu shortcut, support tools, and the registration Windows needs to
+       offer the app as the default for PDF files. -->
+  <Package Name="PDF Pro 9000" Manufacturer="PDF Pro 9000" Version="$(var.ProductVersion)" UpgradeCode="{F8F655D4-115A-487C-8C9D-F74788A1CC8A}" Scope="perMachine">
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of PDF Pro 9000 is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Icon Id="AppIcon.ico" SourceFile="..\Assets\AppIcon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="PDF Pro 9000">
+        <Directory Id="SHELLEXTENSIONFOLDER" Name="ShellExtension" />
+        <Directory Id="BROWSERHOSTFOLDER" Name="BrowserHost" />
+        <Directory Id="BROWSEREXTENSIONFOLDER" Name="BrowserExtension" />
+        <Directory Id="TOOLSFOLDER" Name="Tools" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="PDF Pro 9000">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentGroupRef Id="ShellExtensionFiles" />
+      <ComponentGroupRef Id="Registration" />
+      <ComponentGroupRef Id="BrowserFiles" />
+      <ComponentGroupRef Id="BrowserRegistration" />
+      <ComponentGroupRef Id="ToolFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+  </Package>
+</Wix>

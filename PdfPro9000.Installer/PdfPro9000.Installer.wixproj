@@ -1,0 +1,50 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+
+  <!-- The Windows installer (MSI). It publishes the app (self-contained, so no .NET runtime is needed) and the
+       Explorer thumbnail handler (Native AOT) before building, which takes a few minutes, so the solution doesn't
+       build it by default. Build it with: dotnet build PdfPro9000.Installer -c Release
+       WiX 5 is used on purpose: later WiX releases add maintenance-fee terms for commercial use. -->
+  <PropertyGroup>
+    <OutputName>PdfPro9000</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <!-- ICE61 flags same-version upgrades, which are wanted: reinstalling a rebuilt MSI of the same version replaces it. -->
+    <SuppressIces>ICE61</SuppressIces>
+    <PayloadDir>$(MSBuildProjectDirectory)\obj\payload\</PayloadDir>
+    <DefineConstants>AppDir=$(PayloadDir)App;ShellExtensionDir=$(PayloadDir)ShellExtension;BrowserHostDir=$(PayloadDir)BrowserHost</DefineConstants>
+    <!-- Native AOT finds the C++ linker with vswhere, which isn't on the PATH by default. -->
+    <VsWhereDir>$(MSBuildProgramFiles32)\Microsoft Visual Studio\Installer</VsWhereDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Heat" Version="5.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <HarvestDirectory Include="$(PayloadDir)App">
+      <ComponentGroupName>AppFiles</ComponentGroupName>
+      <DirectoryRefId>INSTALLFOLDER</DirectoryRefId>
+      <SuppressRootDirectory>true</SuppressRootDirectory>
+      <SuppressCom>true</SuppressCom>
+      <SuppressRegistry>true</SuppressRegistry>
+      <PreprocessorVariable>var.AppDir</PreprocessorVariable>
+    </HarvestDirectory>
+  </ItemGroup>
+
+  <Target Name="PublishPayload" BeforeTargets="GetHarvestDirectoryContent">
+    <XmlPeek XmlInputPath="..\PdfPro9000\PdfPro9000.csproj" Query="/Project/PropertyGroup/Version/text()">
+      <Output TaskParameter="Result" PropertyName="ProductVersion" />
+    </XmlPeek>
+    <RemoveDir Directories="$(PayloadDir)" />
+    <Exec Command="dotnet publish &quot;$(MSBuildProjectDirectory)\..\PdfPro9000\PdfPro9000.csproj&quot; -c $(Configuration) -p:Platform=x64 -r win-x64 --self-contained true -o &quot;$(PayloadDir)App&quot;" />
+    <Exec Command="dotnet publish &quot;$(MSBuildProjectDirectory)\..\PdfPro9000.ShellExtension\PdfPro9000.ShellExtension.csproj&quot; -c $(Configuration) -p:Platform=x64 -o &quot;$(PayloadDir)ShellExtension&quot;" EnvironmentVariables="PATH=$([MSBuild]::Escape('$(VsWhereDir);$(PATH)'))" />
+    <Exec Command="dotnet publish &quot;$(MSBuildProjectDirectory)\..\PdfPro9000.BrowserHost\PdfPro9000.BrowserHost.csproj&quot; -c $(Configuration) -p:Platform=x64 -r win-x64 -o &quot;$(PayloadDir)BrowserHost&quot;" EnvironmentVariables="PATH=$([MSBuild]::Escape('$(VsWhereDir);$(PATH)'))" />
+    <ItemGroup>
+      <PayloadSymbols Include="$(PayloadDir)**\*.pdb" />
+    </ItemGroup>
+    <Delete Files="@(PayloadSymbols)" />
+    <PropertyGroup>
+      <DefineConstants>$(DefineConstants);ProductVersion=$(ProductVersion)</DefineConstants>
+    </PropertyGroup>
+  </Target>
+
+</Project>

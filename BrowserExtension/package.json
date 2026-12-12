@@ -1,0 +1,9 @@
+{
+  "name": "pdfpro9000-browser-extension",
+  "private": true,
+  "type": "module",
+  "description": "Tests for the Open in PDF Pro 9000 extension. Run with: npm test (Node 20 or later, no packages needed).",
+  "scripts": {
+    "test": "node --test"
+  }
+}

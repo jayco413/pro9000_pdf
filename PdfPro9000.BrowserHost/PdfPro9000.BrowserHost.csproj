@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The native messaging host the browser extension talks to. Browsers start it with standard input and output
+       connected to the extension; it saves the PDF and starts PDF Pro 9000 with it. Published with Native AOT so it
+       starts quickly and needs no .NET runtime. The installer registers it with Chrome, Edge and Firefox. -->
+  <PropertyGroup>
+    <Description>Native messaging host that lets the PDF Pro 9000 browser extension open PDFs in the app.</Description>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Missing XML docs on public members fail the build (CS1591 with warnings as errors). -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PublishAot>true</PublishAot>
+    <!-- LibraryImport generates unsafe marshalling code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsAotCompatible>true</IsAotCompatible>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AssemblyName>PdfPro9000.BrowserHost</AssemblyName>
+    <RootNamespace>PdfPro9000.BrowserHost</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PdfPro9000.Domain\PdfPro9000.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Beside the executable: the manifests name it by a path relative to themselves. -->
+    <None Include="Manifests\*.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The standard configuration files every executable keeps. The host reads no settings yet, so they stay out
+         of the build output and the installers. -->
+    <None Update="appsettings*.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+</Project>

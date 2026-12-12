@@ -1,0 +1,261 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="using:PdfPro9000.Views"
+        x:Class="PdfPro9000.Views.MainWindow"
+        x:DataType="views:MainWindow"
+        Title="PDF Pro 9000"
+        Icon="avares://PdfPro9000/Assets/AppIcon.ico"
+        Width="1280" Height="860" MinWidth="720" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        DragDrop.AllowDrop="True">
+    <Window.Styles>
+        <Style Selector="TextBlock.tooltext">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontFamily" Value="{x:Static FontFamily.Default}" />
+        </Style>
+
+    </Window.Styles>
+
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" x:Name="MainMenu">
+            <MenuItem Header="_File">
+                <MenuItem Header="_Open..." InputGesture="Ctrl+O" Command="{Binding OpenCommand}" />
+                <MenuItem x:Name="RecentMenu" Header="Open _recent" />
+                <Separator />
+                <MenuItem Header="_Create PDF from images..." Click="OnCreateFromImages" />
+                <MenuItem Header="Create PDF from _scanner..." Click="OnScan" />
+                <MenuItem Header="Create PDF from _clipboard image" Click="OnCreateFromClipboard" />
+                <MenuItem Header="Create _blank PDF" Click="OnCreateBlank" />
+                <MenuItem Header="Co_mbine files..." Click="OnCombine" />
+                <MenuItem Header="Compare _with another file..." Command="{Binding CompareCommand}" />
+                <Separator />
+                <MenuItem Header="_Save" InputGesture="Ctrl+S" Command="{Binding SaveCommand}" />
+                <MenuItem Header="Save _as..." InputGesture="Ctrl+Shift+S" Command="{Binding SaveAsCommand}" />
+                <MenuItem Header="_Export">
+                    <MenuItem Header="Pages as _images..." Command="{Binding ExportImagesCommand}" />
+                    <MenuItem Header="All _text..." Command="{Binding ExportTextCommand}" />
+                </MenuItem>
+                <Separator />
+                <MenuItem Header="_Print..." InputGesture="Ctrl+P" Command="{Binding PrintCommand}" />
+                <Separator />
+                <MenuItem Header="P_roperties..." InputGesture="Ctrl+D" Command="{Binding PropertiesCommand}" />
+                <Separator />
+                <MenuItem Header="_Close tab" InputGesture="Ctrl+W" Command="{Binding CloseTabCommand}" />
+                <MenuItem Header="E_xit" Click="OnExit" />
+            </MenuItem>
+            <MenuItem Header="_Edit">
+                <MenuItem Header="_Undo" InputGesture="Ctrl+Z" Command="{Binding UndoCommand}" />
+                <MenuItem Header="_Redo" InputGesture="Ctrl+Y" Command="{Binding RedoCommand}" />
+                <Separator />
+                <MenuItem Header="_Copy" InputGesture="Ctrl+C" Command="{Binding CopyCommand}" />
+                <MenuItem Header="Select _all on page" InputGesture="Ctrl+A" Command="{Binding SelectAllCommand}" />
+                <Separator />
+                <MenuItem Header="Edit _text and images" Tag="EditContent" Click="OnToolMenu" />
+                <Separator />
+                <MenuItem Header="_Find..." InputGesture="Ctrl+F" Command="{Binding FindCommand}" />
+                <MenuItem Header="Find _next" InputGesture="F3" Command="{Binding FindNextCommand}" />
+                <MenuItem Header="Find pre_vious" InputGesture="Shift+F3" Command="{Binding FindPreviousCommand}" />
+                <Separator />
+                <MenuItem Header="_Settings..." Click="OnSettings" />
+            </MenuItem>
+            <MenuItem Header="_View">
+                <MenuItem Header="Zoom _in" InputGesture="Ctrl+OemPlus" Command="{Binding ZoomInCommand}" />
+                <MenuItem Header="Zoom _out" InputGesture="Ctrl+OemMinus" Command="{Binding ZoomOutCommand}" />
+                <MenuItem Header="_Actual size" InputGesture="Ctrl+D1" Command="{Binding ActualSizeCommand}" />
+                <MenuItem Header="Fit _width" InputGesture="Ctrl+D2" Command="{Binding FitWidthCommand}" />
+                <MenuItem Header="Fit _page" InputGesture="Ctrl+D0" Command="{Binding FitPageCommand}" />
+                <Separator />
+                <MenuItem x:Name="SinglePageMenu" Header="_Single page, scrolling" ToggleType="Radio" Click="OnSinglePageView" />
+                <MenuItem x:Name="TwoPageMenu" Header="_Two pages, scrolling" ToggleType="Radio" Click="OnTwoPageView" />
+                <Separator />
+                <MenuItem x:Name="NavigationMenu" Header="_Navigation pane" InputGesture="F4" ToggleType="CheckBox" Click="OnToggleNavigation" />
+                <Separator />
+                <MenuItem Header="_Go to page..." InputGesture="Ctrl+G" Command="{Binding GoToPageCommand}" />
+                <MenuItem Header="_First page" InputGesture="Home" Command="{Binding FirstPageCommand}" />
+                <MenuItem Header="_Last page" InputGesture="End" Command="{Binding LastPageCommand}" />
+            </MenuItem>
+            <MenuItem Header="_Comment">
+                <MenuItem Header="_Highlight text" Tag="Highlight" Click="OnToolMenu" />
+                <MenuItem Header="_Underline text" Tag="Underline" Click="OnToolMenu" />
+                <MenuItem Header="_Strike out text" Tag="StrikeOut" Click="OnToolMenu" />
+                <MenuItem Header="Add _note" Tag="Note" Click="OnToolMenu" />
+                <MenuItem Header="Add te_xt box" Tag="TextBox" Click="OnToolMenu" />
+                <MenuItem Header="Add _callout" Tag="Callout" Click="OnToolMenu" />
+                <MenuItem Header="Add _stamp" Tag="Stamp" Click="OnToolMenu" />
+                <Separator />
+                <MenuItem Header="_Draw" Tag="Draw" Click="OnToolMenu" />
+                <MenuItem Header="_Rectangle" Tag="Rectangle" Click="OnToolMenu" />
+                <MenuItem Header="_Ellipse" Tag="Ellipse" Click="OnToolMenu" />
+                <MenuItem Header="_Line" Tag="Line" Click="OnToolMenu" />
+                <MenuItem Header="_Arrow" Tag="Arrow" Click="OnToolMenu" />
+                <MenuItem Header="Cl_oud" Tag="Cloud" Click="OnToolMenu" />
+                <Separator />
+                <MenuItem Header="Add _text" Tag="AddText" Click="OnToolMenu" />
+                <MenuItem Header="Add _image" Tag="Image" Click="OnToolMenu" />
+                <Separator />
+                <MenuItem Header="Flatten comments and fields..." Command="{Binding FlattenCommand}" />
+            </MenuItem>
+            <MenuItem Header="F_orms">
+                <MenuItem Header="_Detect form fields..." Command="{Binding DetectFieldsCommand}" />
+                <MenuItem Header="_Add form field" Tag="FormField" Click="OnToolMenu" />
+                <MenuItem Header="_Edit form fields..." Command="{Binding EditFieldsCommand}" />
+            </MenuItem>
+            <MenuItem Header="_Pages">
+                <MenuItem Header="_Organize pages" InputGesture="Ctrl+Shift+O" Command="{Binding OrganizeCommand}" />
+                <Separator />
+                <MenuItem Header="Rotate _clockwise" InputGesture="Ctrl+Shift+OemPlus" Command="{Binding RotateRightCommand}" />
+                <MenuItem Header="Rotate c_ounterclockwise" InputGesture="Ctrl+Shift+OemMinus" Command="{Binding RotateLeftCommand}" />
+                <Separator />
+                <MenuItem Header="Insert _blank page" Command="{Binding InsertBlankCommand}" />
+                <MenuItem Header="_Insert pages from file..." Command="{Binding InsertFileCommand}" />
+                <MenuItem Header="_Extract pages..." Command="{Binding ExtractCommand}" />
+                <MenuItem Header="_Delete pages..." Command="{Binding DeletePagesCommand}" />
+                <MenuItem Header="_Split document..." Command="{Binding SplitCommand}" />
+                <MenuItem Header="Page _labels..." Command="{Binding PageLabelsCommand}" />
+                <MenuItem Header="Add boo_kmark for this page..." Command="{Binding AddBookmarkCommand}" />
+                <Separator />
+                <MenuItem Header="Add _header and footer..." Command="{Binding HeaderFooterCommand}" />
+                <MenuItem Header="Add _watermark..." Command="{Binding WatermarkCommand}" />
+                <Separator />
+                <MenuItem Header="_Recognize text (OCR)..." Command="{Binding OcrCommand}" />
+                <MenuItem Header="Reduce file si_ze..." Command="{Binding ReduceSizeCommand}" />
+            </MenuItem>
+            <MenuItem Header="P_rotect">
+                <MenuItem Header="Protect with _password..." Command="{Binding ProtectCommand}" />
+                <MenuItem Header="_Remove password" Command="{Binding RemoveSecurityCommand}" />
+                <Separator />
+                <MenuItem Header="Mark for re_daction" Tag="Redact" Click="OnToolMenu" />
+                <MenuItem Header="_Find and mark for redaction..." Command="{Binding FindRedactionsCommand}" />
+                <MenuItem Header="_Apply redactions..." Command="{Binding ApplyRedactionsCommand}" />
+                <MenuItem Header="Remove _hidden information..." Command="{Binding SanitizeCommand}" />
+                <Separator />
+                <MenuItem Header="_Sign..." Tag="Signature" Click="OnToolMenu" />
+                <MenuItem Header="_Change saved signature..." Click="OnChangeSignature" />
+                <MenuItem Header="Sign with a digital _ID..." Command="{Binding CertificateSignCommand}" />
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem x:Name="DefaultAppMenu" Header="Make PDF Pro 9000 the _default PDF app..." Click="OnMakeDefault" />
+                <MenuItem Header="Send _feedback..." Click="OnFeedback" />
+                <Separator />
+                <MenuItem Header="_About PDF Pro 9000" Click="OnAbout" />
+            </MenuItem>
+        </Menu>
+
+        <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,0,0,1" Padding="6,4">
+            <WrapPanel x:Name="Toolbar" Orientation="Horizontal">
+                <Button Classes="icon" Content="&#xF07C;" ToolTip.Tip="Open (Ctrl+O)" AutomationProperties.Name="Open" Command="{Binding OpenCommand}" />
+                <Button Classes="icon" Content="&#xF0C7;" ToolTip.Tip="Save (Ctrl+S)" AutomationProperties.Name="Save" Command="{Binding SaveCommand}" />
+                <Button Classes="icon" Content="&#xF02F;" ToolTip.Tip="Print (Ctrl+P)" AutomationProperties.Name="Print" Command="{Binding PrintCommand}" />
+                <Border Classes="separator" />
+                <Button Classes="icon" Content="&#xF0E2;" ToolTip.Tip="Undo (Ctrl+Z)" AutomationProperties.Name="Undo" Command="{Binding UndoCommand}" />
+                <Button Classes="icon" Content="&#xF01E;" ToolTip.Tip="Redo (Ctrl+Y)" AutomationProperties.Name="Redo" Command="{Binding RedoCommand}" />
+                <Border Classes="separator" />
+                <ToggleButton Classes="icon" Tag="Select" Content="&#xF245;" ToolTip.Tip="Select text and fill forms (V)" AutomationProperties.Name="Select" Click="OnToolToggle" />
+                <ToggleButton Classes="icon" Tag="Hand" Content="&#xF256;" ToolTip.Tip="Hand: drag to scroll (H)" AutomationProperties.Name="Hand" Click="OnToolToggle" />
+                <ToggleButton Classes="icon" Tag="EditContent" Content="&#xF044;" ToolTip.Tip="Edit text and images on the page" AutomationProperties.Name="Edit text and images" Click="OnToolToggle" />
+                <ToggleButton Classes="icon" Tag="FormField" Content="&#xF14A;" FontFamily="{StaticResource IconOutlineFont}" ToolTip.Tip="Add a form field" AutomationProperties.Name="Add form field" Click="OnToolToggle" />
+                <Border Classes="separator" />
+                <ToggleButton Classes="icon" Tag="Highlight" Content="&#xF591;" ToolTip.Tip="Highlight text" AutomationProperties.Name="Highlight text" Click="OnToolToggle" />
+                <ToggleButton Classes="icon" Tag="Underline" Content="&#xF0CD;" ToolTip.Tip="Underline text" AutomationProperties.Name="Underline text" Click="OnToolToggle" />
+                <ToggleButton Classes="icon" Tag="StrikeOut" Content="&#xF0CC;" ToolTip.Tip="Strike out text" AutomationProperties.Name="Strike out text" Click="OnToolToggle" />
+                <ToggleButton Classes="icon" Tag="Note" Content="&#xF249;" FontFamily="{StaticResource IconOutlineFont}" ToolTip.Tip="Add a note" AutomationProperties.Name="Add note" Click="OnToolToggle" />
+                <ToggleButton Classes="icon" Tag="TextBox" Content="&#xF14B;" ToolTip.Tip="Add a text box" AutomationProperties.Name="Add text box" Click="OnToolToggle" />
+                <ToggleButton Classes="icon" Tag="Callout" Content="&#xF27A;" FontFamily="{StaticResource IconOutlineFont}" ToolTip.Tip="Add a callout: drag from what it points at to where the text goes" AutomationProperties.Name="Add callout" Click="OnToolToggle" />
+                <ToggleButton Classes="icon" Tag="Stamp" Content="&#xF5BF;" ToolTip.Tip="Add a stamp" AutomationProperties.Name="Add stamp" Click="OnToolToggle" />
+                <ToggleButton Classes="icon" Tag="Draw" Content="&#xF304;" ToolTip.Tip="Draw freehand" AutomationProperties.Name="Draw" Click="OnToolToggle" />
+                <ToggleButton Classes="icon" Tag="Rectangle" Content="&#xF0C8;" FontFamily="{StaticResource IconOutlineFont}" ToolTip.Tip="Rectangle" AutomationProperties.Name="Rectangle" Click="OnToolToggle" />
+                <ToggleButton Classes="icon" Tag="Ellipse" Content="&#xF111;" FontFamily="{StaticResource IconOutlineFont}" ToolTip.Tip="Ellipse" AutomationProperties.Name="Ellipse" Click="OnToolToggle" />
+                <ToggleButton Classes="icon" Tag="Cloud" Content="&#xF0C2;" ToolTip.Tip="Cloud: drag around what needs attention" AutomationProperties.Name="Cloud" Click="OnToolToggle" />
+                <ToggleButton Classes="icon" Tag="Line" ToolTip.Tip="Line" AutomationProperties.Name="Line" Click="OnToolToggle">
+                    <Line StartPoint="1,14" EndPoint="15,2" StrokeThickness="2" StrokeLineCap="Round" Stroke="{Binding $parent[ToggleButton].Foreground}" />
+                </ToggleButton>
+                <ToggleButton Classes="icon" Tag="Arrow" ToolTip.Tip="Arrow" AutomationProperties.Name="Arrow" Click="OnToolToggle">
+                    <Path Data="M1,15 L15,1 M8,1 L15,1 L15,8" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round" Stroke="{Binding $parent[ToggleButton].Foreground}" />
+                </ToggleButton>
+                <ToggleButton Classes="icon" Tag="AddText" Content="&#xF031;" ToolTip.Tip="Add text" AutomationProperties.Name="Add text" Click="OnToolToggle" />
+                <Border Classes="separator" />
+                <ToggleButton Classes="icon" Tag="Signature" Content="&#xF5B7;" ToolTip.Tip="Sign: click where your signature goes" AutomationProperties.Name="Sign" Click="OnToolToggle" />
+                <ToggleButton Classes="icon" Tag="Image" Content="&#xF03E;" ToolTip.Tip="Add an image" AutomationProperties.Name="Add image" Click="OnToolToggle" />
+                <ToggleButton Classes="icon" Tag="Redact" Content="&#xF070;" ToolTip.Tip="Mark areas for redaction" AutomationProperties.Name="Mark for redaction" Click="OnToolToggle" />
+                <Button x:Name="ApplyRedactionsButton" Classes="text" Content="Apply redactions" IsVisible="False" Command="{Binding ApplyRedactionsCommand}" />
+                <Border Classes="separator" />
+                <Button Classes="icon" Content="&#xF2F9;" ToolTip.Tip="Rotate clockwise (Ctrl+Shift+Plus)" AutomationProperties.Name="Rotate clockwise" Command="{Binding RotateRightCommand}" />
+                <Button Classes="icon" Content="&#xF00A;" ToolTip.Tip="Organize pages (Ctrl+Shift+O)" AutomationProperties.Name="Organize pages" Command="{Binding OrganizeCommand}" />
+                <Button Classes="icon" Content="&#xF002;" ToolTip.Tip="Find (Ctrl+F)" AutomationProperties.Name="Find" Command="{Binding FindCommand}" />
+            </WrapPanel>
+        </Border>
+
+        <Border x:Name="FindBar" DockPanel.Dock="Top" IsVisible="False" Padding="8,6" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <TextBlock Text="&#xF002;" FontFamily="{StaticResource IconFont}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <TextBox x:Name="FindBox" Width="260" VerticalAlignment="Center" AutomationProperties.Name="Find text" />
+                <Button Classes="icon" Content="&#xF053;" ToolTip.Tip="Previous (Shift+F3)" AutomationProperties.Name="Previous result" Command="{Binding FindPreviousCommand}" />
+                <Button Classes="icon" Content="&#xF054;" ToolTip.Tip="Next (F3)" AutomationProperties.Name="Next result" Command="{Binding FindNextCommand}" />
+                <CheckBox x:Name="MatchCaseBox" Content="Match case" VerticalAlignment="Center" Margin="8,0" Click="OnFindOptionsChanged" />
+                <CheckBox x:Name="WholeWordsBox" Content="Whole words" VerticalAlignment="Center" Margin="8,0" Click="OnFindOptionsChanged" />
+                <TextBlock x:Name="FindStatus" VerticalAlignment="Center" Margin="12,0" Opacity="0.8" />
+                <Button Classes="icon" Content="&#xF00D;" ToolTip.Tip="Close (Esc)" AutomationProperties.Name="Close find" Click="OnCloseFind" />
+            </StackPanel>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0" Padding="6,2">
+            <DockPanel x:Name="StatusBar" LastChildFill="True">
+                <StackPanel x:Name="PageControls" DockPanel.Dock="Left" Orientation="Horizontal">
+                    <Button Classes="icon" Content="&#xF0DB;" ToolTip.Tip="Navigation pane (F4)" AutomationProperties.Name="Navigation pane" Click="OnToggleNavigation" />
+                    <Button Classes="icon" Content="&#xF048;" ToolTip.Tip="First page (Home)" AutomationProperties.Name="First page" Command="{Binding FirstPageCommand}" />
+                    <Button Classes="icon" Content="&#xF053;" ToolTip.Tip="Previous page" AutomationProperties.Name="Previous page" Command="{Binding PreviousPageCommand}" />
+                    <TextBox x:Name="PageBox" Width="64" VerticalAlignment="Center" TextAlignment="Center" AutomationProperties.Name="Page number" />
+                    <TextBlock x:Name="PageCountText" VerticalAlignment="Center" Margin="6,0" />
+                    <Button Classes="icon" Content="&#xF054;" ToolTip.Tip="Next page" AutomationProperties.Name="Next page" Command="{Binding NextPageCommand}" />
+                    <Button Classes="icon" Content="&#xF051;" ToolTip.Tip="Last page (End)" AutomationProperties.Name="Last page" Command="{Binding LastPageCommand}" />
+                </StackPanel>
+                <StackPanel x:Name="ZoomControls" DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Classes="icon" Content="&#xF010;" ToolTip.Tip="Zoom out (Ctrl+Minus)" AutomationProperties.Name="Zoom out" Command="{Binding ZoomOutCommand}" />
+                    <ComboBox x:Name="ZoomBox" Width="104" IsEditable="True" VerticalAlignment="Center" AutomationProperties.Name="Zoom" />
+                    <Button Classes="icon" Content="&#xF00E;" ToolTip.Tip="Zoom in (Ctrl+Plus)" AutomationProperties.Name="Zoom in" Command="{Binding ZoomInCommand}" />
+                    <Button Classes="text" Content="Fit width" Command="{Binding FitWidthCommand}" />
+                    <Button Classes="text" Content="Fit page" Command="{Binding FitPageCommand}" />
+                </StackPanel>
+                <TextBlock x:Name="StatusText" VerticalAlignment="Center" Margin="12,0" TextTrimming="CharacterEllipsis" />
+            </DockPanel>
+        </Border>
+
+        <Grid>
+            <TabControl x:Name="Tabs" Padding="0" IsVisible="False" />
+            <ScrollViewer x:Name="StartPage">
+                <StackPanel MaxWidth="720" Margin="40,48" HorizontalAlignment="Center">
+                    <Image Source="avares://PdfPro9000/Assets/AppIcon-512.png" Width="96" Height="96" HorizontalAlignment="Left" />
+                    <TextBlock Text="PDF Pro 9000" FontSize="32" FontWeight="SemiBold" Margin="0,16,0,4" />
+                    <TextBlock Text="Open a PDF, or drag files here." FontSize="15" Opacity="0.8" Margin="0,0,0,24" />
+                    <WrapPanel>
+                        <Button Classes="text" Content="Open file..." Command="{Binding OpenCommand}" Margin="0,0,8,8" />
+                        <Button Classes="text" Content="Combine files..." Click="OnCombine" Margin="0,0,8,8" />
+                        <Button Classes="text" Content="Create PDF from images..." Click="OnCreateFromImages" Margin="0,0,8,8" />
+                        <Button Classes="text" Content="Create blank PDF" Click="OnCreateBlank" Margin="0,0,8,8" />
+                    </WrapPanel>
+                    <Border x:Name="DefaultAppBanner" Classes="card" Margin="0,24,0,0" IsVisible="False">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Classes="text" Content="Make default..." Click="OnMakeDefault" VerticalAlignment="Center" />
+                            <StackPanel>
+                                <TextBlock Text="Open PDFs with PDF Pro 9000" FontWeight="SemiBold" />
+                                <TextBlock Classes="description" Text="Windows asks you to confirm this yourself. Settings opens at PDF Pro 9000; click Set default." />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <TextBlock Classes="section" Text="Recent files" />
+                    <ItemsControl x:Name="RecentList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Button Classes="text" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnRecentClick" Tag="{Binding}" Margin="0,0,0,4" ToolTip.Tip="{Binding}">
+                                    <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" />
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock x:Name="NoRecent" Text="Files you open appear here." Opacity="0.7" />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</Window>

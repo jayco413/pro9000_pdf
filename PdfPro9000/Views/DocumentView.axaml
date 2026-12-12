@@ -1,0 +1,127 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:PdfPro9000.Views"
+             xmlns:models="using:PdfPro9000.Domain.Models"
+             x:Class="PdfPro9000.Views.DocumentView">
+    <Grid x:Name="Root" ColumnDefinitions="250,Auto,*">
+        <TabControl x:Name="NavTabs" Grid.Column="0" Margin="4,0,0,4" Padding="0">
+            <TabControl.Styles>
+                <Style Selector="TabControl#NavTabs > TabItem">
+                    <Setter Property="FontSize" Value="13.5" />
+                    <Setter Property="MinHeight" Value="34" />
+                    <Setter Property="Padding" Value="7,2" />
+                </Style>
+            </TabControl.Styles>
+            <TabItem Header="Pages">
+                <ListBox x:Name="Thumbnails"
+                         SelectionMode="Multiple"
+                         BorderThickness="0"
+                         Background="Transparent"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         AutomationProperties.Name="Page thumbnails">
+                    <ListBox.Styles>
+                        <Style Selector="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Center" />
+                            <Setter Property="Padding" Value="6" />
+                        </Style>
+                    </ListBox.Styles>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="views:ThumbnailItem">
+                            <StackPanel HorizontalAlignment="Center">
+                                <Border Background="White" BorderBrush="#40000000" BorderThickness="1" HorizontalAlignment="Center">
+                                    <Image Source="{Binding Image}" Width="{Binding Width}" Height="{Binding Height}" Stretch="Fill" />
+                                </Border>
+                                <TextBlock Text="{Binding Label}" HorizontalAlignment="Center" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                    <ListBox.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="Rotate clockwise" Click="OnRotateSelectedRight" />
+                            <MenuItem Header="Rotate counterclockwise" Click="OnRotateSelectedLeft" />
+                            <Separator />
+                            <MenuItem Header="Insert blank page after" Click="OnInsertBlankAfterSelected" />
+                            <MenuItem Header="Insert pages from file..." Click="OnInsertFromFileAfterSelected" />
+                            <Separator />
+                            <MenuItem Header="Page labels..." Click="OnPageLabels" />
+                            <Separator />
+                            <MenuItem Header="Extract selected pages..." Click="OnExtractSelected" />
+                            <MenuItem Header="Delete selected pages" InputGesture="Delete" Click="OnDeleteSelected" />
+                        </ContextMenu>
+                    </ListBox.ContextMenu>
+                </ListBox>
+            </TabItem>
+            <TabItem Header="Bookmarks">
+                <Grid RowDefinitions="*,Auto">
+                    <TreeView x:Name="Bookmarks" AutomationProperties.Name="Bookmarks">
+                        <TreeView.ItemTemplate>
+                            <TreeDataTemplate x:DataType="models:OutlineItem" ItemsSource="{Binding Children}">
+                                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                            </TreeDataTemplate>
+                        </TreeView.ItemTemplate>
+                        <TreeView.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Add bookmark for this page..." InputGesture="Insert" Click="OnAddBookmark" />
+                                <MenuItem Header="Rename..." InputGesture="F2" Click="OnRenameBookmark" />
+                                <MenuItem Header="Go to the page shown now" Click="OnSetBookmarkPage" />
+                                <Separator />
+                                <MenuItem Header="Move up" InputGesture="Alt+Up" Click="OnMoveBookmarkUp" />
+                                <MenuItem Header="Move down" InputGesture="Alt+Down" Click="OnMoveBookmarkDown" />
+                                <MenuItem Header="Move inside the bookmark above" InputGesture="Alt+Right" Click="OnIndentBookmark" />
+                                <MenuItem Header="Move out one level" InputGesture="Alt+Left" Click="OnOutdentBookmark" />
+                                <Separator />
+                                <MenuItem Header="Delete" InputGesture="Delete" Click="OnDeleteBookmark" />
+                            </ContextMenu>
+                        </TreeView.ContextMenu>
+                    </TreeView>
+                    <TextBlock x:Name="NoBookmarks" Text="This document has no bookmarks." TextWrapping="Wrap" Margin="12" Opacity="0.7" IsVisible="False" />
+                    <Button Grid.Row="1" Content="Add bookmark" Margin="6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                            ToolTip.Tip="Add a bookmark for the page shown now (Insert)" Click="OnAddBookmark" />
+                </Grid>
+            </TabItem>
+            <TabItem Header="Comments">
+                <Grid>
+                    <ListBox x:Name="Comments" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Comments">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:AnnotationInfo">
+                                <StackPanel Margin="2,4">
+                                    <TextBlock FontWeight="SemiBold">
+                                        <Run Text="{Binding Subtype}" />
+                                        <Run Text=" · " />
+                                        <Run Text="{Binding Author}" />
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding Contents}" TextWrapping="Wrap" Opacity="0.85" MaxHeight="60" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                        <ListBox.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Edit comment..." Click="OnEditComment" />
+                                <MenuItem Header="Change style..." Click="OnRestyleComment" />
+                                <MenuItem Header="Delete" InputGesture="Delete" Click="OnDeleteComment" />
+                            </ContextMenu>
+                        </ListBox.ContextMenu>
+                    </ListBox>
+                    <TextBlock x:Name="NoComments" Text="No comments yet. Use the comment tools on the toolbar to add some." TextWrapping="Wrap" Margin="12" Opacity="0.7" IsVisible="False" />
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <GridSplitter x:Name="Splitter" Grid.Column="1" Width="5" ResizeDirection="Columns" Background="Transparent" />
+
+        <Border x:Name="ViewerHost" Grid.Column="2" Background="{DynamicResource ViewerBackgroundBrush}">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,*,Auto">
+                <Border x:Name="SignatureBar" Grid.ColumnSpan="2" IsVisible="False" Padding="12,6"
+                        Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="0,0,0,1">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="Signature details..." Click="OnSignatureDetails" AutomationProperties.Name="Signature details" />
+                        <TextBlock x:Name="SignatureText" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+                    </DockPanel>
+                </Border>
+                <views:PdfViewer x:Name="Viewer" Grid.Row="1" AutomationProperties.Name="Document pages" />
+                <ScrollBar x:Name="VerticalBar" Grid.Row="1" Grid.Column="1" Orientation="Vertical" AllowAutoHide="False" />
+                <ScrollBar x:Name="HorizontalBar" Grid.Row="2" Orientation="Horizontal" AllowAutoHide="False" IsVisible="False" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

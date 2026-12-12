@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Portability check
+        shell: pwsh
+        run: ./tools/Test-Portability.ps1
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore
+        run: dotnet restore PdfPro9000.slnx -p:Platform=x64
+      - name: Build
+        run: dotnet build PdfPro9000.slnx -c Release -p:Platform=x64 --no-restore
+      - name: Test
+        run: dotnet test PdfPro9000.slnx -c Release -p:Platform=x64 --no-build --logger trx --results-directory TestResults
+      - name: Browser extension tests
+        working-directory: BrowserExtension
+        run: npm test
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults

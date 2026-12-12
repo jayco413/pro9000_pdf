@@ -1,0 +1,37 @@
+{
+  "name": "pdf-pro-9000",
+  "vms": ["windows", "ubuntu"],
+  "build": {
+    "windows": "dotnet publish PdfPro9000/PdfPro9000.csproj -c Release -r win-x64 --self-contained -p:Platform=x64 -o {out}/app",
+    "linux": "dotnet publish PdfPro9000/PdfPro9000.csproj -c Release -r linux-x64 --self-contained -o {out}/app"
+  },
+  "artifact": "{out}/app",
+  "app": {"windows": "{app_dir}\\PdfPro9000.exe", "linux": "{app_dir}/PdfPro9000"},
+  "args": ["{files}{sep}sample.pdf"],
+  "process": "PdfPro9000",
+  "title": "PDF Pro 9000",
+  "window": {"maximize": true},
+  "files": [
+    {"from": "tools/vm-gui-test/sample.pdf", "to": "sample.pdf"},
+    {"from": "tools/vm-gui-test/guest", "to": "guest"}
+  ],
+  "ready": {"name": "the app opens the PDF given on the command line", "expr": "any('sample.pdf' in x['title'] for x in wins)", "timeout": 90},
+  "error_ignore": ["OpenGL", "org.freedesktop.IBus"],
+  "steps": [
+    {"shot": "01-open"},
+    {"guest": {"windows": "& '{files}\\guest\\load-natives.ps1' -AppDir '{app_dir}'"}, "expect": "pdfium\\.dll loaded=True",
+     "only": "windows", "name": "pdfium, Leptonica and Tesseract load in the packaged app"},
+    {"uia": "exists:Open;exists:Save;exists:Print;exists:Page thumbnails", "only": "windows",
+     "name": "toolbar and document panes have accessible names"},
+    {"key": "ctrl+o"},
+    {"window": "^Open", "timeout": 15, "name": "Ctrl+O shows the Open dialog"},
+    {"shot": "02-open-dialog"},
+    {"key": "Escape"},
+    {"wait": 1},
+    {"window": "^Open", "exists": false, "name": "Escape closes the Open dialog"},
+    {"check": "the document stays open", "expr": "any('sample.pdf' in x['title'] for x in wins)", "equals": true},
+    {"check": "the document window is back in front", "expr": "find(wins, foreground=True) is not None and 'sample.pdf' in find(wins, foreground=True)['title']",
+     "equals": true, "only": "linux"},
+    {"shot": "03-end"}
+  ]
+}

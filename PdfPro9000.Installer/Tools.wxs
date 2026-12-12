@@ -1,0 +1,14 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Fragment>
+    <!-- Support tools a person may need when Windows itself misbehaves, such as a .pdf default that won't stick. They
+         are run by hand; nothing in the app starts them. -->
+    <ComponentGroup Id="ToolFiles" Directory="TOOLSFOLDER">
+      <Component>
+        <File Id="RepairPdfDefaultScript" Source="..\tools\repair-pdf-default\Repair-PdfDefault.ps1" KeyPath="yes" />
+      </Component>
+      <Component>
+        <File Id="RepairPdfDefaultReadme" Source="..\tools\repair-pdf-default\README.md" Name="Repair-PdfDefault README.md" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

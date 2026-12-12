@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Explorer thumbnail handler for .pdf files. Published with Native AOT as a native COM DLL, so it needs no .NET
+       runtime and loads safely in Explorer's thumbnail process. The installer registers it. -->
+  <PropertyGroup>
+    <Description>Windows File Explorer thumbnail handler for PDF files.</Description>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Missing XML docs on public members fail the build (CS1591 with warnings as errors). -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PublishAot>true</PublishAot>
+    <NativeLib>Shared</NativeLib>
+    <IsAotCompatible>true</IsAotCompatible>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AssemblyName>PdfPro9000.ShellExtension</AssemblyName>
+    <RootNamespace>PdfPro9000.ShellExtension</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="bblanchon.PDFium.Win32" Version="157.0.8100" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PdfPro9000.Domain\PdfPro9000.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PdfPro9000.Platform.Tests" />
+  </ItemGroup>
+
+</Project>

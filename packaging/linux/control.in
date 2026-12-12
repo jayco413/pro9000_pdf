@@ -1,0 +1,16 @@
+Package: pdfpro9000
+Version: @VERSION@
+Architecture: amd64
+Maintainer: PDF Pro 9000 <packages@pdfpro9000.invalid>
+Installed-Size: @SIZE@
+Depends: libc6, libstdc++6, libgcc-s1, zlib1g, libfontconfig1, libx11-6, libice6, libsm6, libicu74 | libicu76 | libicu77 | libicu78 | libicu72, libssl3t64 | libssl3, libgif7, libjpeg-turbo8 | libjpeg8, libpng16-16t64 | libpng16-16, libtiff6, libwebp7, libwebpmux3, libopenjp2-7, libarchive13t64 | libarchive13, libcurl4t64 | libcurl4, libgomp1
+Recommends: sane-utils
+Section: graphics
+Priority: optional
+Description: View, edit, sign and fill in PDF files
+ PDF Pro 9000 reads, comments on, edits, organizes, signs, protects, redacts,
+ compares and prints PDF files, fills in and creates forms, and recognizes
+ text in scanned pages. It includes its own .NET runtime and PDF engine.
+ .
+ The browser host lets the "Open in PDF Pro 9000" extension for Chrome,
+ Chromium, Edge and Firefox send PDFs to the app.

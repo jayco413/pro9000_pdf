@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "PdfPro9000.Thumbnailer": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "LocalDevelopment"
+      }
+    }
+  }
+}

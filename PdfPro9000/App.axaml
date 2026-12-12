@@ -1,0 +1,82 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="PdfPro9000.App"
+             RequestedThemeVariant="Default">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Font Awesome Free (icons CC BY 4.0, font SIL OFL 1.1). Solid for most icons, Regular for outlines. -->
+            <FontFamily x:Key="IconFont">avares://PdfPro9000/Assets/Fonts#Font Awesome 6 Free Solid</FontFamily>
+            <FontFamily x:Key="IconOutlineFont">avares://PdfPro9000/Assets/Fonts#Font Awesome 6 Free Regular</FontFamily>
+            <!-- Dancing Script (SIL OFL 1.1) for typed signatures, so they look the same on every system. -->
+            <FontFamily x:Key="SignatureFont">avares://PdfPro9000/Assets/Fonts#Dancing Script</FontFamily>
+
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="DividerBrush" Color="#1F000000" />
+                    <SolidColorBrush x:Key="ViewerBackgroundBrush" Color="#FFE6E6E6" />
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#1F000000" />
+                    <SolidColorBrush x:Key="ErrorTextBrush" Color="#FFB71C1C" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="DividerBrush" Color="#2EFFFFFF" />
+                    <SolidColorBrush x:Key="ViewerBackgroundBrush" Color="#FF1B1B1B" />
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FF2B2B2B" />
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#2EFFFFFF" />
+                    <SolidColorBrush x:Key="ErrorTextBrush" Color="#FFFF8A80" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <!-- Flat toolbar buttons: the Fluent theme supplies the hover, pressed, checked and disabled looks. -->
+        <Style Selector="Button.icon, ToggleButton.icon">
+            <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="MinWidth" Value="38" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="Margin" Value="1,0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style Selector="Button.text">
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="Margin" Value="2,0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style Selector="Border.separator">
+            <Setter Property="Width" Value="1" />
+            <Setter Property="Margin" Value="6,6" />
+            <Setter Property="Background" Value="{DynamicResource DividerBrush}" />
+        </Style>
+
+        <Style Selector="TextBlock.section">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,20,0,8" />
+        </Style>
+
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="16,12" />
+        </Style>
+
+        <Style Selector="TextBlock.description">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Opacity" Value="0.75" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </Application.Styles>
+</Application>

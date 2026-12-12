@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Open in PDF Pro 9000",
+  "version": "0.1.0",
+  "description": "Open PDFs from the web in the PDF Pro 9000 desktop app, using your own sign-in to the site.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvh+pUHjGMO6GLEOB+sehXxnsKGzMaVL2E+JEZC0pWoDSgCePUrow83JhH78iO/+ua6+4F0+DwnYDKDCP8rPqKLsQsz9Cn5ctW6Ofh475nEIGnwYBAYQ71vNvu1DStytkZleZ/hp/z7qBbOEy3fLPAr5iuUqEUIJ7V8ft2lqW0Q1N2AbIMyAxLcTYBJWzN4mqVwpUY+K6Hr2oMyjT5TXFO5+GMIt0dQYDjuCcH+rvCVelDPV0l71SK7/9Z2wH1pAzMfOly27VG0ieiePqXLQVtIGRWaRndNEtSEtcILLoYOvDRJemlD4QkfNOE2MnPgQlBHqD+tvXts5Fvhf/jpTzjQIDAQAB",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Open this PDF in PDF Pro 9000",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "permissions": ["contextMenus", "nativeMessaging", "notifications", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "open@pdfpro9000",
+      "strict_min_version": "128.0"
+    }
+  }
+}

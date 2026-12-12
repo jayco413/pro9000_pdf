@@ -1,0 +1,41 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Fragment>
+    <!-- What the app checks for (Services/DefaultAppRegistration.cs): the PdfPro9000.Document ProgID, and the
+         "PDF Pro 9000" entry under RegisteredApplications that Settings > Default apps looks up. Windows doesn't let an
+         installer make itself the default; the person chooses it in Settings. -->
+    <ComponentGroup Id="Registration" Directory="INSTALLFOLDER">
+      <Component Id="ProgIdRegistration">
+        <RegistryKey Root="HKLM" Key="Software\Classes\PdfPro9000.Document">
+          <RegistryValue Type="string" Value="PDF Document" KeyPath="yes" />
+          <RegistryValue Name="FriendlyTypeName" Type="string" Value="PDF Document" />
+          <RegistryValue Key="DefaultIcon" Type="string" Value="&quot;[INSTALLFOLDER]PdfPro9000.exe&quot;,0" />
+          <RegistryValue Key="shell\open\command" Type="string" Value="&quot;[INSTALLFOLDER]PdfPro9000.exe&quot; &quot;%1&quot;" />
+          <!-- Explorer asks the ProgID of a file's default app for its thumbnail handler, so thumbnails appear for PDFs
+               that PDF Pro 9000 opens, without taking over another app's thumbnails. -->
+          <RegistryValue Key="ShellEx\{e357fccd-a995-4576-b01f-234630154e96}" Type="string" Value="{A7800E7A-FDEA-4517-BD47-3040627E61C3}" />
+        </RegistryKey>
+        <RegistryValue Root="HKLM" Key="Software\Classes\.pdf\OpenWithProgids" Name="PdfPro9000.Document" Type="string" Value="" />
+      </Component>
+
+      <Component Id="Capabilities">
+        <RegistryKey Root="HKLM" Key="Software\PdfPro9000\Capabilities">
+          <RegistryValue Name="ApplicationName" Type="string" Value="PDF Pro 9000" KeyPath="yes" />
+          <RegistryValue Name="ApplicationDescription" Type="string" Value="View, edit, sign and fill in PDF files." />
+          <RegistryValue Name="ApplicationIcon" Type="string" Value="&quot;[INSTALLFOLDER]PdfPro9000.exe&quot;,0" />
+          <RegistryValue Key="FileAssociations" Name=".pdf" Type="string" Value="PdfPro9000.Document" />
+        </RegistryKey>
+        <RegistryValue Root="HKLM" Key="Software\RegisteredApplications" Name="PDF Pro 9000" Type="string" Value="Software\PdfPro9000\Capabilities" />
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\PdfPro9000.exe" Type="string" Value="[INSTALLFOLDER]PdfPro9000.exe" />
+      </Component>
+
+      <Component Id="ThumbnailHandler">
+        <RegistryKey Root="HKLM" Key="Software\Classes\CLSID\{A7800E7A-FDEA-4517-BD47-3040627E61C3}">
+          <RegistryValue Type="string" Value="PDF Pro 9000 Thumbnail Provider" KeyPath="yes" />
+          <RegistryValue Key="InprocServer32" Type="string" Value="[SHELLEXTENSIONFOLDER]PdfPro9000.ShellExtension.dll" />
+          <RegistryValue Key="InprocServer32" Name="ThreadingModel" Type="string" Value="Apartment" />
+        </RegistryKey>
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Approved" Name="{A7800E7A-FDEA-4517-BD47-3040627E61C3}" Type="string" Value="PDF Pro 9000 Thumbnail Provider" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

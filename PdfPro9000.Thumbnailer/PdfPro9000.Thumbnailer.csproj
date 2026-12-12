@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Linux file-manager thumbnailer for PDF files: draws page 1 as a PNG. File managers (GNOME Files, Caja, Nemo,
+       Dolphin) run it through /usr/share/thumbnailers/pdfpro9000.thumbnailer. The Linux package publishes it as a
+       self-contained single file under /usr/lib/pdfpro9000, because GNOME runs thumbnailers in a sandbox that only
+       sees /usr. Windows uses PdfPro9000.ShellExtension instead. -->
+  <PropertyGroup>
+    <Description>Linux file-manager thumbnailer for PDF files.</Description>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Missing XML docs on public members fail the build (CS1591 with warnings as errors). -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- LibraryImport generates unsafe marshalling code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsAotCompatible>true</IsAotCompatible>
+    <!-- Set here, not on the publish command line, so it doesn't turn on trim analysis for PdfPro9000.Domain. -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- The sandbox has no writable /tmp, where the runtime would make its diagnostics socket. -->
+    <EnableDiagnostics>false</EnableDiagnostics>
+    <AssemblyName>pdfpro9000-thumbnailer</AssemblyName>
+    <RootNamespace>PdfPro9000.Thumbnailer</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The same PDFium build as the Explorer thumbnail handler, for Linux. -->
+    <PackageReference Include="bblanchon.PDFium.Linux" Version="157.0.8100" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PdfPro9000.Domain\PdfPro9000.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PdfPro9000.Platform.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The standard configuration files every executable keeps. The thumbnailer reads no settings yet, so they stay out
+         of the build output and the installers. -->
+    <None Update="appsettings*.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+</Project>

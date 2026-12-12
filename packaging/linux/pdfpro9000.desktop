@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=PDF Pro 9000
+GenericName=PDF Editor
+Comment=View, edit, sign and fill in PDF files
+Exec=/opt/pdfpro9000/PdfPro9000 %F
+Icon=pdfpro9000
+Terminal=false
+Categories=Office;Viewer;Graphics;
+MimeType=application/pdf;
+StartupWMClass=PdfPro9000

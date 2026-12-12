@@ -1,0 +1,20 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Fragment>
+    <!-- The thumbnail handler loads the PDFium next to it, which is a different build from the app's. -->
+    <ComponentGroup Id="ShellExtensionFiles" Directory="SHELLEXTENSIONFOLDER">
+      <Component>
+        <File Id="ShellExtensionDll" Source="$(var.ShellExtensionDir)\PdfPro9000.ShellExtension.dll" KeyPath="yes" />
+      </Component>
+      <Component>
+        <File Id="ShellExtensionPdfium" Source="$(var.ShellExtensionDir)\pdfium.dll" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- Windows Installer tracks a shortcut through a registry value; it must be under HKCU even for a per-machine
+         install (ICE38/ICE43). -->
+    <Component Id="StartMenuShortcut" Directory="ProgramMenuFolder">
+      <Shortcut Id="AppShortcut" Name="PDF Pro 9000" Description="View, edit, sign and fill in PDF files" Target="[INSTALLFOLDER]PdfPro9000.exe" WorkingDirectory="INSTALLFOLDER" />
+      <RegistryValue Root="HKCU" Key="Software\PdfPro9000" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Fragment>
+</Wix>

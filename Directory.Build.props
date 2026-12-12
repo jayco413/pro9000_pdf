@@ -1,0 +1,16 @@
+<Project>
+  <!-- Shared metadata for every project. The release version lives in PdfPro9000/PdfPro9000.csproj (<Version>),
+       because the MSI and the Linux package read it from there; the release workflow checks that the tag matches it. -->
+  <PropertyGroup>
+    <Authors>Slade Digital, LLC</Authors>
+    <Company>Slade Digital, LLC</Company>
+    <Product>PDF Pro 9000</Product>
+    <Copyright>Copyright © Slade Digital, LLC 2026</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/jayco413/pro9000_pdf</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/jayco413/pro9000_pdf</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+</Project>

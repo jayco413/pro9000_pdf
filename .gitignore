@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+publish/
+*.user
+*.suo
+.vs/
+TestResults/
+*.binlog
+
+# Local tooling state
+.claude/settings.local.json
+
+# Linux package output
+packaging/linux/out/
+
+# Private, machine-specific portability patterns (see tools/Test-Portability.ps1)
+.portability-patterns.local
+
+# Real-desktop GUI test output
+vm-gui-test-output/

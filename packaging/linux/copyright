@@ -1,0 +1,127 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: PDF Pro 9000
+Comment: PDF Pro 9000 bundles its own .NET runtime and the libraries below in /opt/pdfpro9000, and again in the
+ thumbnailer in /usr/lib/pdfpro9000. The full text of
+ the Apache-2.0 license is in /usr/share/common-licenses; the font licenses are copied below this file in
+ /usr/share/doc/pdfpro9000. Each component's own license file, including those of the libraries PDFium builds in,
+ is in /opt/pdfpro9000/licenses (see THIRD-PARTY-NOTICES.txt there).
+
+Files: *
+Copyright: 2026 Slade Digital, LLC
+License: MIT
+
+Files: opt/pdfpro9000/lib*.so opt/pdfpro9000/System.* opt/pdfpro9000/Microsoft.* opt/pdfpro9000/createdump
+ opt/pdfpro9000/netstandard.dll opt/pdfpro9000/mscorlib.dll opt/pdfpro9000/WindowsBase.dll opt/pdfpro9000/PdfPro9000
+Comment: The .NET runtime, its native libraries, and the app launcher built from the .NET apphost. Native libraries
+ of other components are matched by their own, later stanzas. More notices are in
+ /opt/pdfpro9000/licenses/dotnet-runtime-THIRD-PARTY-NOTICES.txt.
+Copyright: .NET Foundation and Contributors
+License: MIT
+
+Files: opt/pdfpro9000/Avalonia*
+Copyright: The AvaloniaUI Project
+License: MIT
+
+Files: opt/pdfpro9000/PdfSharp*
+Copyright: empira Software GmbH
+License: MIT
+
+Files: opt/pdfpro9000/SkiaSharp* opt/pdfpro9000/libSkiaSharp.so opt/pdfpro9000/HarfBuzzSharp* opt/pdfpro9000/libHarfBuzzSharp.so
+Copyright: Microsoft Corporation; Google LLC (Skia); HarfBuzz authors
+License: MIT and BSD-3-Clause
+
+Files: opt/pdfpro9000/libpdfium.so
+Copyright: The PDFium Authors; The V8 Project Authors; binaries built by Benoit Blanchon
+License: BSD-3-Clause and Apache-2.0
+
+Files: usr/lib/pdfpro9000/thumbnailer/libpdfium.so
+Comment: The PDFium build without JavaScript, the same one the Windows Explorer thumbnail handler uses.
+Copyright: The PDFium Authors; binaries built by Benoit Blanchon
+License: BSD-3-Clause and Apache-2.0
+
+Files: usr/lib/pdfpro9000/thumbnailer/pdfpro9000-thumbnailer
+Comment: The thumbnailer's own code with the .NET runtime it is published with, in one file.
+Copyright: 2026 Slade Digital, LLC; .NET Foundation and Contributors
+License: MIT
+
+Files: opt/pdfpro9000/TesseractOCR* opt/pdfpro9000/libtesseract.so* opt/pdfpro9000/tessdata/*
+Copyright: Google LLC and Tesseract contributors; Charles Weiss and contributors (TesseractOCR wrapper)
+License: Apache-2.0
+
+Files: opt/pdfpro9000/libleptonica.so*
+Copyright: Dan Bloomberg and Leptonica contributors
+License: BSD-2-Clause
+
+Files: opt/pdfpro9000/BitMiracle.LibTiff.NET*
+Copyright: Bit Miracle; Sam Leffler and Silicon Graphics, Inc. (libtiff)
+License: BSD-3-Clause
+
+Files: opt/pdfpro9000/Tmds.DBus* opt/pdfpro9000/MicroCom*
+Copyright: Tom Deseyn (Tmds.DBus); The AvaloniaUI Project (MicroCom)
+License: MIT
+
+Files: opt/pdfpro9000/PdfPro9000.dll
+Comment: The app's own code. It embeds the fonts Inter (SIL Open Font License 1.1), Dancing Script (SIL Open
+ Font License 1.1) and Font Awesome Free (icons CC BY 4.0, font SIL Open Font License 1.1); see fonts-*.txt in this
+ folder and /opt/pdfpro9000/licenses.
+Copyright: 2026 Slade Digital, LLC; The Inter Project Authors; The Dancing Script Project Authors;
+ Fonticons, Inc.
+License: MIT and OFL-1.1 and CC-BY-4.0
+
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+ documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+ rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+ permit persons to whom the Software is furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+ Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+ WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+ OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+License: BSD-3-Clause
+ Redistribution and use in source and binary forms, with or without modification, are permitted provided that the
+ following conditions are met:
+ 1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following
+    disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the
+    following disclaimer in the documentation and/or other materials provided with the distribution.
+ 3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote
+    products derived from this software without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+ INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-2-Clause
+ Redistribution and use in source and binary forms, with or without modification, are permitted provided that the
+ following conditions are met:
+ 1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following
+    disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the
+    following disclaimer in the documentation and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+ INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: Apache-2.0
+ See /usr/share/common-licenses/Apache-2.0.
+
+License: OFL-1.1
+ See fonts-DancingScript-LICENSE.txt and fonts-FontAwesome-LICENSE.txt in /usr/share/doc/pdfpro9000, and
+ https://openfontlicense.org for the full text.
+
+License: CC-BY-4.0
+ See fonts-FontAwesome-LICENSE.txt in /usr/share/doc/pdfpro9000.

@@ -1,0 +1,34 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Fragment>
+    <!-- The native messaging host and its manifests, and a copy of the extension for loading into the browser until
+         it is published in the browsers' stores. The manifests name the host by a path relative to themselves. -->
+    <ComponentGroup Id="BrowserFiles">
+      <Component Directory="BROWSERHOSTFOLDER">
+        <File Id="BrowserHostExe" Source="$(var.BrowserHostDir)\PdfPro9000.BrowserHost.exe" KeyPath="yes" />
+      </Component>
+      <Component Directory="BROWSERHOSTFOLDER">
+        <File Id="ChromiumHostManifest" Source="$(var.BrowserHostDir)\com.pdfpro9000.open.json" KeyPath="yes" />
+      </Component>
+      <Component Directory="BROWSERHOSTFOLDER">
+        <File Id="FirefoxHostManifest" Source="$(var.BrowserHostDir)\com.pdfpro9000.open.firefox.json" KeyPath="yes" />
+      </Component>
+      <Files Directory="BROWSEREXTENSIONFOLDER" Include="..\BrowserExtension\**">
+        <Exclude Files="..\BrowserExtension\tests\**" />
+        <Exclude Files="..\BrowserExtension\package.json" />
+      </Files>
+    </ComponentGroup>
+
+    <!-- Each browser finds a host through a registry value holding the path of its manifest. -->
+    <ComponentGroup Id="BrowserRegistration" Directory="BROWSERHOSTFOLDER">
+      <Component Id="ChromeHostRegistration">
+        <RegistryValue Root="HKLM" Key="Software\Google\Chrome\NativeMessagingHosts\com.pdfpro9000.open" Type="string" Value="[BROWSERHOSTFOLDER]com.pdfpro9000.open.json" KeyPath="yes" />
+      </Component>
+      <Component Id="EdgeHostRegistration">
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Edge\NativeMessagingHosts\com.pdfpro9000.open" Type="string" Value="[BROWSERHOSTFOLDER]com.pdfpro9000.open.json" KeyPath="yes" />
+      </Component>
+      <Component Id="FirefoxHostRegistration">
+        <RegistryValue Root="HKLM" Key="Software\Mozilla\NativeMessagingHosts\com.pdfpro9000.open" Type="string" Value="[BROWSERHOSTFOLDER]com.pdfpro9000.open.firefox.json" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

@@ -1,0 +1,2 @@
+# The sample PDF has byte offsets; keep it byte for byte.
+*.pdf binary

@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=/usr/lib/pdfpro9000/thumbnailer/pdfpro9000-thumbnailer
+Exec=/usr/lib/pdfpro9000/thumbnailer/pdfpro9000-thumbnailer -s %s %i %o
+MimeType=application/pdf;application/x-pdf;

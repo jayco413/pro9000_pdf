@@ -1,0 +1,95 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Validate tag and resolve version
+        id: version
+        shell: pwsh
+        run: |
+          if ($env:TAG -notmatch '^v(\d+\.\d+\.\d+)(-[0-9A-Za-z.-]+)?$') {
+            throw "Tag '$env:TAG' is not a semantic version tag like v1.2.3 or v1.2.3-beta.1."
+          }
+          $fileVersion = "$($Matches[1]).$env:GITHUB_RUN_NUMBER"
+          $version = $env:TAG.Substring(1)
+          git merge-base --is-ancestor "$env:GITHUB_SHA" origin/master
+          if ($LASTEXITCODE -ne 0) { throw "Tag '$env:TAG' does not point at a commit on master." }
+          # The MSI and the Linux package read the version from the app project, so the tag must match it.
+          [xml]$project = Get-Content PdfPro9000/PdfPro9000.csproj
+          $declared = ($project.Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version
+          if ($declared -ne $version) { throw "Tag $env:TAG does not match <Version>$declared</Version> in PdfPro9000/PdfPro9000.csproj." }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "file_version=$fileVersion" >> $env:GITHUB_OUTPUT
+      - name: Extract release notes from CHANGELOG.md
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $lines = @(Get-Content CHANGELOG.md)
+          $start = [array]::FindIndex($lines, [Predicate[string]]{ param($l) $l -match "^## \[$([regex]::Escape($env:VERSION))\]" })
+          if ($start -lt 0) { throw "CHANGELOG.md has no '## [$env:VERSION]' section." }
+          $notes = foreach ($line in $lines[($start + 1)..($lines.Count - 1)]) {
+            if ($line -match '^## \[') { break }
+            if ($line -notmatch '^\[[^\]]+\]: ') { $line }
+          }
+          if (-not ($notes -join '').Trim()) { throw "CHANGELOG.md section for $env:VERSION is empty." }
+          $notes | Out-File notes.md -Encoding utf8
+      - name: Test
+        run: dotnet test PdfPro9000.slnx -c Release -p:Platform=x64
+      - name: Publish self-contained win-x64
+        run: >
+          dotnet publish PdfPro9000/PdfPro9000.csproj -c Release -p:Platform=x64 -r win-x64 --self-contained true
+          -p:FileVersion=${{ steps.version.outputs.file_version }} -p:DebugType=none -p:DebugSymbols=false
+          -o publish
+      - name: Build MSI
+        run: dotnet build PdfPro9000.Installer/PdfPro9000.Installer.wixproj -c Release
+      - name: Package release assets
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # licenses/ (third-party notices) is already in the publish folder; add the project's own docs.
+          if (-not (Test-Path publish/licenses/THIRD-PARTY-NOTICES.txt)) { throw 'Third-party notices are missing from the publish output.' }
+          Get-ChildItem publish -Recurse -Include *.pdb, createdump.exe | Remove-Item -Force
+          Copy-Item LICENSE, README.md, CHANGELOG.md publish/
+          New-Item -ItemType Directory release-assets | Out-Null
+          Compress-Archive -Path publish/* -DestinationPath "release-assets/PdfPro9000-$env:VERSION-win-x64.zip"
+          $msi = Get-ChildItem PdfPro9000.Installer/bin -Recurse -Filter *.msi | Select-Object -First 1
+          if (-not $msi) { throw 'MSI not found.' }
+          Copy-Item $msi.FullName "release-assets/PdfPro9000-$env:VERSION-x64.msi"
+          foreach ($file in Get-ChildItem release-assets -File) {
+            $line = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant() + "  $($file.Name)`n"
+            [IO.File]::WriteAllText("$($file.FullName).sha256", $line, [Text.UTF8Encoding]::new($false))
+          }
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $files = Get-ChildItem release-assets -File | ForEach-Object FullName
+          $flags = @('--title', "PDF Pro 9000 $env:VERSION", '--notes-file', 'notes.md', '--verify-tag')
+          if ($env:VERSION.Contains('-')) { $flags += '--prerelease' }
+          # Idempotent so a failed run can be re-run.
+          gh release view $env:TAG *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:TAG @files --clobber
+          } else {
+            gh release create $env:TAG @files @flags
+          }

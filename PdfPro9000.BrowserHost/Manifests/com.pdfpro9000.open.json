@@ -1,0 +1,9 @@
+{
+  "name": "com.pdfpro9000.open",
+  "description": "Opens PDFs from the browser in PDF Pro 9000",
+  "path": "PdfPro9000.BrowserHost.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://aigpphdnalihgcbljkhahkcpbooalhob/"
+  ]
+}

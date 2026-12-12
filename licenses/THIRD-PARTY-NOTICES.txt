@@ -1,0 +1,46 @@
+PDF PRO 9000 THIRD-PARTY NOTICES
+
+PDF Pro 9000 is licensed under the MIT License (PdfPro9000-LICENSE.txt). It includes the third-party components below,
+each used under its own license. The license files named here are in this folder, copied as their authors publish
+them, with their copyright notices.
+
+Portions of this software are copyright (c) 2025 The FreeType Project (www.freetype.org). All rights reserved.
+
+This software is based in part on the work of the Independent JPEG Group.
+
+
+Component                                 Copyright                                         License and file
+----------------------------------------  ------------------------------------------------  ------------------------------------
+.NET runtime and libraries                .NET Foundation and Contributors                  MIT: dotnet-runtime-LICENSE.txt;
+                                                                                            dotnet-runtime-THIRD-PARTY-NOTICES.txt
+msquic (Windows)                          Microsoft Corporation                             MIT: msquic-LICENSE.txt
+Microsoft Visual C++ runtime (Windows)    Microsoft Corporation                             Visual Studio redistributable terms
+Avalonia                                  AvaloniaUI OÜ                                     MIT: Avalonia-LICENSE.txt
+MicroCom.Runtime                          Nikita Tsukanov                                   MIT: MicroCom-LICENSE.txt
+Tmds.DBus.Protocol                        Alp Toker; Tom Deseyn and contributors            MIT: Tmds.DBus-LICENSE.txt
+SkiaSharp, HarfBuzzSharp                  Xamarin, Inc.; Microsoft Corporation              MIT: SkiaSharp-LICENSE.txt
+  Skia, HarfBuzz and the libraries        (see the file)                                    SkiaSharp-HarfBuzzSharp-
+  they include                                                                              THIRD-PARTY-NOTICES.txt
+ANGLE (Windows)                           The ANGLE Project Authors                         BSD-3-Clause: ANGLE-LICENSE.txt
+PDFsharp                                  empira Software GmbH                              MIT: PDFsharp-LICENSE.txt
+PDFium binaries                           Benoit Blanchon                                   MIT: pdfium/pdfium-binaries-LICENSE.txt
+PDFium and what it builds in: V8, ICU,    The PDFium Authors; The V8 Project Authors;       pdfium/*.txt, one file each
+  FreeType, HarfBuzz, libjpeg-turbo,      and each library's authors (see its file)         (BSD, MIT, Apache-2.0, FreeType,
+  libpng, zlib, libtiff, OpenJPEG,                                                          IJG, ICU, zlib and other
+  Little CMS, AGG, Abseil and others                                                        permissive licenses)
+Tesseract OCR and its English data        Google LLC and Tesseract contributors             Apache-2.0: tesseract-LICENSE.txt,
+                                                                                            Apache-2.0.txt
+TesseractOCR (.NET wrapper)               Charles Weiss; Kees van Spelde and contributors   Apache-2.0: Apache-2.0.txt
+Leptonica                                 Leptonica (Dan Bloomberg)                         BSD-2-Clause: leptonica-LICENSE.txt
+Image libraries Leptonica reads with      libpng, zlib, libjpeg-turbo, libtiff, OpenJPEG:   pdfium/libpng.txt, zlib.txt,
+  (the Windows build may include them)    see their files; giflib: Eric S. Raymond;         libjpeg_turbo.*, libtiff.txt,
+                                          libwebp: Google Inc.                              libopenjpeg.txt; giflib-COPYING.txt;
+                                                                                            libwebp-COPYING.txt
+LibTiff.NET                               Bit Miracle; Sam Leffler and Silicon Graphics     BSD: LibTiff.NET-LICENSE.txt
+Inter font                                The Inter Project Authors                         OFL-1.1: Inter-LICENSE.txt
+Dancing Script font                       The Dancing Script Project Authors                OFL-1.1: DancingScript-LICENSE.txt
+Font Awesome Free                         Fonticons, Inc.                                   icons CC BY 4.0, font OFL-1.1:
+                                                                                            FontAwesome-LICENSE.txt
+
+The Explorer thumbnail handler (Windows) uses an earlier PDFium build without V8; its components are a subset of the
+PDFium entries above.

@@ -1,0 +1,88 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Desktop app for viewing, commenting on, editing, signing, filling in and printing PDF files.</Description>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <SelfContained>false</SelfContained>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Missing XML docs on public members fail the build (CS1591 with warnings as errors). -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- AVLN3001: DocumentView is always built in code with its document, never by the runtime XAML loader. -->
+    <NoWarn>$(NoWarn);AVLN3001</NoWarn>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\Assets\AppIcon.ico</ApplicationIcon>
+    <AssemblyName>PdfPro9000</AssemblyName>
+    <Product>PDF Pro 9000</Product>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="..\Assets\AppIcon.ico" Link="Assets\AppIcon.ico" />
+    <AvaloniaResource Include="..\Assets\AppIcon-512.png" Link="Assets\AppIcon-512.png" />
+    <AvaloniaResource Include="Assets\Fonts\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- License texts and third-party notices go next to the app, so the MSI and the .deb install them with it. -->
+    <None Include="..\LICENSE" Link="licenses\PdfPro9000-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\licenses\**\*.txt" Link="licenses\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="Assets\Fonts\*-LICENSE.txt" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+    <!-- Multi-page TIFF scans become PDF pages (New BSD License). -->
+    <PackageReference Include="BitMiracle.LibTiff.NET" Version="2.4.649" />
+    <!-- Printing on Windows; other systems print through CUPS. -->
+    <PackageReference Include="System.Drawing.Common" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PdfPro9000.Domain\PdfPro9000.Domain.csproj" />
+    <ProjectReference Include="..\PdfPro9000.Platform\PdfPro9000.Platform.csproj" />
+  </ItemGroup>
+
+  <!--
+    Tesseract and Leptonica need the Visual C++ runtime, which a clean Windows install doesn't have. Microsoft allows
+    these files to ship beside the app (app-local deployment), so copy them from the newest Visual Studio
+    redistributable folder on the build machine.
+  -->
+  <ItemGroup>
+    <VcRuntimeFileName Include="vcruntime140.dll;vcruntime140_1.dll;msvcp140.dll" />
+  </ItemGroup>
+
+  <Target Name="FindVcRuntime" Condition="'$(OS)' == 'Windows_NT' And '$(VcRuntimeDir)' == ''">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -Command &quot;(Get-ChildItem -Path '$(ProgramFiles)\Microsoft Visual Studio\*\*\VC\Redist\MSVC\*\x64\Microsoft.VC14*.CRT' -Directory -ErrorAction SilentlyContinue | Sort-Object { [version]$_.Parent.Parent.Name } | Select-Object -Last 1).FullName&quot;"
+          ConsoleToMSBuild="true" StandardOutputImportance="low">
+      <Output TaskParameter="ConsoleOutput" PropertyName="VcRuntimeDir" />
+    </Exec>
+    <Message Importance="high" Condition="'$(VcRuntimeDir)' == ''" Text="Visual C++ runtime not found: text recognition will need it installed on the target machine." />
+  </Target>
+
+  <Target Name="CopyVcRuntime" AfterTargets="Build" DependsOnTargets="FindVcRuntime" Condition="'$(OS)' == 'Windows_NT'">
+    <Copy Condition="'$(VcRuntimeDir)' != ''" SourceFiles="@(VcRuntimeFileName->'$(VcRuntimeDir)\%(Identity)')" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="PublishVcRuntime" AfterTargets="Publish" DependsOnTargets="FindVcRuntime" Condition="'$(OS)' == 'Windows_NT'">
+    <Copy Condition="'$(VcRuntimeDir)' != ''" SourceFiles="@(VcRuntimeFileName->'$(VcRuntimeDir)\%(Identity)')" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>
