@@ -43,7 +43,7 @@ release workflow, a first GitHub Release, and the visibility flip.
 - [x] [Model: anthropic/claude-opus-5-5] PR to develop, review, merge; release PR to master; sync-back; tag v0.1.0; verify release zip.
 - [x] [Model: anthropic/claude-opus-5-5] VM test tooling moved to the shared opt-in harness (`tools/vm-gui-test`); no machine names, hosts or paths in the tree.
 - [x] [Model: anthropic/claude-opus-5-5] Republish with a fresh single-commit history (owner decision). Full history, PR, issue and release exports archived privately; the GitHub repository was deleted and recreated under the same name. PR numbers above refer to the archived history.
-- [ ] [Model: anthropic/claude-opus-5-5] Re-tag `v0.1.0` on the new `master` so the release workflow rebuilds the release; flip public; enable secret scanning, push protection, Dependabot alerts/updates, private vulnerability reporting.
+- [x] [Model: anthropic/claude-opus-5-5] Independent review of #1; review follow-up #2 (neutral status notes); release #3, sync-back #4; gitleaks (two known false positives: the extension's public key and a `password` parameter name), author and portability checks on every commit; flipped public; `v0.1.0` re-tagged on the new `master`, release run 49040218575 rebuilt the release (zip and MSI checksums verified); enable secret scanning, push protection, Dependabot alerts/updates, private vulnerability reporting.
 
 ## Code paths and validation
 
