@@ -4,6 +4,10 @@ on:
   push:
     tags: ['v*']
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -44,7 +48,7 @@ jobs:
           $lines = @(Get-Content CHANGELOG.md)
           $start = [array]::FindIndex($lines, [Predicate[string]]{ param($l) $l -match "^## \[$([regex]::Escape($env:VERSION))\]" })
           if ($start -lt 0) { throw "CHANGELOG.md has no '## [$env:VERSION]' section." }
-          $notes = foreach ($line in $lines[($start + 1)..($lines.Count - 1)]) {
+          $notes = foreach ($line in ($lines | Select-Object -Skip ($start + 1))) {
             if ($line -match '^## \[') { break }
             if ($line -notmatch '^\[[^\]]+\]: ') { $line }
           }

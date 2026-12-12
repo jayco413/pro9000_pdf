@@ -35,13 +35,15 @@ release workflow, a first GitHub Release, and the visibility flip.
 
 - [x] [Model: anthropic/claude-opus-5-5] gitleaks full-history scan (all refs): 2 findings, both false positives (extension public key in `manifest.json`; a `password` parameter name). No `.pem`/`.pfx`/`.p12`/`.key`/`.crx` in history or working tree.
 - [x] [Model: anthropic/claude-opus-5-5] Trademark review and rewording; app/document/extension icons recolored away from the red PDF-icon look.
-- [x] [Model: anthropic/claude-opus-5-5] Replace repo-local `Guidelines/` copies and long `AGENTS.md` with the shared-guideline pointer.
+- [x] [Model: anthropic/claude-opus-5-5] Remove the repo-local `Guidelines/` copies and the long `AGENTS.md` (later replaced by a public `AGENTS.md`, see the hotfix item).
 - [x] [Model: anthropic/claude-opus-5-5] LICENSE holder, README, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, CHANGELOG, .editorconfig, Directory.Build.props.
 - [x] [Model: anthropic/claude-opus-5-5] Issue/PR templates, Dependabot, CI and release workflows.
 - [x] [Model: anthropic/claude-opus-5-5] Remove absolute paths and private VM-disk references from docs (owner rule: works on any computer).
 - [x] [Model: anthropic/claude-opus-5-5] Hotfix `hotfix/release-hardening`: MSI harvest on a clean clone (publish payload before `GetHarvestDirectoryContent`), hardened release workflow (env-passed validated tag, tag on master, strict CHANGELOG notes, idempotent release, LF .sha256, no .pdb/createdump in the zip), public AGENTS.md.
-- [ ] [Model: anthropic/claude-opus-5-5] PR to develop, review, merge; release PR to master; sync-back; tag v0.1.0; verify release zip.
-- [ ] [Model: anthropic/claude-opus-5-5] Flip public; enable secret scanning, push protection, Dependabot alerts/updates, private vulnerability reporting.
+- [x] [Model: anthropic/claude-opus-5-5] PR to develop, review, merge; release PR to master; sync-back; tag v0.1.0; verify release zip.
+- [x] [Model: anthropic/claude-opus-5-5] VM test tooling moved to the shared opt-in harness (`tools/vm-gui-test`); no machine names, hosts or paths in the tree.
+- [x] [Model: anthropic/claude-opus-5-5] Republish with a fresh single-commit history (owner decision: the old history contained internal details). Full history, PR, issue and release exports archived privately; the GitHub repository was deleted and recreated under the same name. PR numbers above refer to the archived history.
+- [ ] [Model: anthropic/claude-opus-5-5] Re-tag `v0.1.0` on the new `master` so the release workflow rebuilds the release; flip public; enable secret scanning, push protection, Dependabot alerts/updates, private vulnerability reporting.
 
 ## Code paths and validation
 
@@ -67,8 +69,7 @@ release workflow, a first GitHub Release, and the visibility flip.
 ## Deviations
 
 - `docs/research/` (a feature-gap analysis and a benchmark against a named commercial product) was removed from the
-  tree rather than reworded: the content is about that product throughout. It stays in git history and a copy is kept in the
-  agent workspace (`research-archive`).
+  tree rather than reworded: the content is about that product throughout. A copy is kept privately by the maintainer.
 - The release also attaches the MSI, because the user documentation describes installing with it.
 
 - Version stays 0.1.0 (the version the repo already uses) instead of 1.0.0.
