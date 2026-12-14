@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   runs it on a clean Windows 11 and Ubuntu VM with real input, and checks it; the PDF-specific guest helpers moved
   there too.
 
+### Fixed
+
+- On Windows, PDF files opened by PDF Pro 9000 now show the PDF document icon in File Explorer instead of the app
+  icon. The installer now installs `DocumentIcon.ico` and registers it as the icon for PDF files.
+
 ## [0.1.0] - 2026-12-12
 
 First public release.
